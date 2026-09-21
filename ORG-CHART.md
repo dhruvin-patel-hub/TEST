@@ -1,9 +1,25 @@
 # Firm Structure — GovCon Bidding Operation
 
-Eight Claude Code subagents (`.claude/agents/`) modeling the roles a small
-government-contracting firm needs to identify, qualify, and win federal bids.
-Invoke any of them directly with the `Agent` tool using its name below, or let
-`principal` coordinate the rest.
+Nine roles modeling a small government-contracting firm: `principal`
+(coordinator) plus 8 department heads covering capture through post-award
+delivery. Each role is defined in `.claude/agents/` and also runs as a live,
+standing Claude Code session so departments can message each other directly.
+
+## Two ways to use these roles
+
+1. **Ad hoc, in this conversation**: invoke any role with the `Agent` tool
+   (`subagent_type: "capture-manager"`, etc.) — spins up, does the task,
+   reports back, exits. Good for one-off questions.
+2. **Standing sessions ("chats")**: each of the 8 department heads runs as
+   its own persistent Claude Code Remote session, tagged `project:main` and
+   `role:<name>`. This conversation is the standing `principal`/coordinator
+   session. Sessions reach each other via `SendMessage` (peer-to-peer;
+   there's no shared chat room) — see "Team Directory & Cross-Communication"
+   in each agent file for the addressing convention.
+
+There is no native "Projects" grouping feature exposed to Claude Code (that's
+a separate claude.ai product surface) — `project:main` is a **session tag**,
+the closest real equivalent: filterable, not a literal container.
 
 ```
                         ┌───────────────────┐
@@ -41,6 +57,7 @@ Invoke any of them directly with the `Agent` tool using its name below, or let
 | `pricing-cost-analyst` | Cost volume, basis of estimate, rate tracking | `ecc:finance-billing-ops`, `ecc:project-flow-ops` |
 | `technical-solutions-architect` | Technical/management approach, staffing plan | `ecc:architect`, `ecc:code-architect`, `ecc:api-design` (IT scopes) |
 | `security-compliance-lead` | Cybersecurity clauses, NIST/CMMC posture, data handling | `ecc:security-scan`, `security-review` |
+| `operations-delivery-manager` | Post-award execution, deliverables, CPARS evidence | `ecc:delivery-gate`, `ecc:project-flow-ops`, `ecc:quality-nonconformance` |
 
 ## How to Use
 
