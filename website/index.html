@@ -1,0 +1,299 @@
+<title>Daedalus Federal</title>
+<style>
+  :root {
+    --ink: #12181f;
+    --paper: #f6f4ef;
+    --steel: #35506b;
+    --steel-soft: #5c7893;
+    --brass: #a9824c;
+    --line: #dad4c7;
+    --surface: #ffffff;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #ece7dd;
+      --paper: #0c1116;
+      --steel: #8fb0cc;
+      --steel-soft: #6d8ca6;
+      --brass: #c7a06b;
+      --line: #263039;
+      --surface: #121820;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #ece7dd;
+    --paper: #0c1116;
+    --steel: #8fb0cc;
+    --steel-soft: #6d8ca6;
+    --brass: #c7a06b;
+    --line: #263039;
+    --surface: #121820;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.55;
+    padding-inline: 0;
+  }
+  .wrap { max-width: 1080px; margin-inline: auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)); }
+  h1, h2, h3 { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 500; text-wrap: balance; margin: 0; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace; }
+  a { color: inherit; }
+
+  /* --- Top bar --- */
+  header.bar {
+    border-bottom: 1px solid var(--line);
+    padding-block: 14px;
+  }
+  header.bar .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand .mark {
+    width: 30px; height: 30px;
+    border: 1.5px solid var(--steel);
+    border-radius: 50%;
+    position: relative;
+    flex: none;
+  }
+  .brand .mark::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: -3px; bottom: -3px;
+    width: 1px;
+    background: var(--brass);
+    transform: translateX(-50%);
+  }
+  .brand .name {
+    font-family: "IBM Plex Serif", serif;
+    font-size: 15px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .coord {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--steel-soft);
+    white-space: nowrap;
+  }
+
+  /* --- Hero --- */
+  .hero { padding-block: 64px 48px; border-bottom: 1px solid var(--line); }
+  .hero .eyebrow {
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--brass); margin-bottom: 16px; display: block;
+  }
+  .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; max-width: 18ch; }
+  .hero .rule {
+    width: 84px; height: 2px; background: var(--steel); margin-block: 24px;
+  }
+  .hero p.lede {
+    max-width: 56ch; font-size: 17px; color: var(--ink); opacity: 0.82;
+  }
+  .cta-row { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; font-size: 14px; letter-spacing: 0.02em;
+    border: 1px solid var(--steel); border-radius: 2px;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn.primary { background: var(--steel); color: var(--surface); }
+  .btn.ghost { background: transparent; color: var(--steel); }
+
+  /* --- Section shell --- */
+  section { padding-block: 56px; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+  .section-head .eyebrow {
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass);
+  }
+  .section-head h2 { font-size: 28px; }
+
+  /* --- Capabilities grid --- */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .cap-card { background: var(--paper); padding: 22px 20px; }
+  .cap-card .code { font-size: 12px; color: var(--steel-soft); margin-bottom: 10px; display: block; }
+  .cap-card h3 { font-size: 17px; margin-bottom: 8px; }
+  .cap-card p { font-size: 14px; opacity: 0.82; margin: 0; }
+
+  /* --- Process --- */
+  .process { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; }
+  .step .num { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--brass); display: block; margin-bottom: 10px; }
+  .step h3 { font-size: 18px; margin-bottom: 8px; }
+  .step p { font-size: 14px; opacity: 0.82; margin: 0; }
+
+  /* --- Readiness table --- */
+  table.spec { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.spec tr { border-bottom: 1px solid var(--line); }
+  table.spec tr:last-child { border-bottom: none; }
+  table.spec th, table.spec td { text-align: left; padding: 12px 10px; font-weight: 400; }
+  table.spec th { color: var(--steel-soft); width: 40%; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: 0.02em; }
+  .spec-wrap { overflow-x: auto; border: 1px solid var(--line); }
+  .spec-wrap table.spec { min-width: 420px; }
+
+  /* --- Contact --- */
+  .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
+  .contact-grid p.lede { font-size: 16px; opacity: 0.85; max-width: 46ch; }
+  .contact-list dt { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--steel-soft); margin-top: 16px; }
+  .contact-list dt:first-child { margin-top: 0; }
+  .contact-list dd { margin: 4px 0 0; font-size: 15px; }
+
+  footer { padding-block: 28px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--steel-soft); }
+
+  @media (max-width: 640px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .coord { display: none; }
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="name">DAEDALUS FEDERAL</span>
+    </div>
+    <span class="coord mono">39.9526° N, 75.1652° W — PHILADELPHIA, PA</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Federal Construction Program Management · PA / NJ / DE</span>
+      <h1>Precision under federal deadlines.</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="lede">Daedalus Federal manages federal construction and facility-improvement contracts across the Philadelphia tri-state region — VOSB-verified, prime-and-subcontractor delivery, built for VA and Army Corps facility work from Sources Sought through closeout.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#contact">Request Capability Statement</a>
+        <a class="btn ghost" href="#capabilities">View Capabilities</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Capabilities</span>
+          <h2>Where we deliver</h2>
+        </div>
+      </div>
+      <div class="cap-grid">
+        <div class="cap-card">
+          <span class="code mono">NAICS 236220</span>
+          <h3>Building &amp; Facility Construction</h3>
+          <p>General construction and building-systems replacement for federal facilities — mechanical, structural, and interior scopes managed prime-to-close.</p>
+        </div>
+        <div class="cap-card">
+          <span class="code mono">NAICS 237990</span>
+          <h3>Site, Civil &amp; Grounds Support</h3>
+          <p>Sitework, minor civil, and grounds construction — sized to fit National Cemetery Administration and campus-level facility scopes.</p>
+        </div>
+        <div class="cap-card">
+          <span class="code mono">NAICS 562910</span>
+          <h3>Environmental &amp; Remedial Support</h3>
+          <p>Remedial action and site-cleanup task orders under small-business and environmental-services solicitations.</p>
+        </div>
+        <div class="cap-card">
+          <span class="code mono">PM / PRIME</span>
+          <h3>Program &amp; Subcontractor Management</h3>
+          <p>We hold the prime contract and manage execution end-to-end — qualified subcontractors perform the trade work under our schedule, safety, and QA oversight.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">How We Work</span>
+          <h2>Qualify. Propose. Deliver.</h2>
+        </div>
+      </div>
+      <div class="process">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>Qualify</h3>
+          <p>Every opportunity is checked against set-aside eligibility, bonding capacity, and subcontracting-limitation rules before we commit to bidding it.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>Propose</h3>
+          <p>We assemble the subcontractor team, price the scope, and build the technical and compliance volumes against the solicitation's own requirements.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>Deliver</h3>
+          <p>As prime, we run schedule, safety, and QA oversight through closeout — subcontractors execute the trade work under our management.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Readiness</span>
+          <h2>Registration &amp; status</h2>
+        </div>
+      </div>
+      <div class="spec-wrap">
+        <table class="spec">
+          <tr><th>VOSB Status</th><td>VA-verified (VetCert) — Veteran-Owned Small Business</td></tr>
+          <tr><th>MBE / Minority-Owned</th><td>State/local MBE certified in select jurisdictions; self-identified minority-owned at the federal level</td></tr>
+          <tr><th>Primary NAICS</th><td class="mono">236220 · 237990 · 562910</td></tr>
+          <tr><th>Service Area</th><td>PA / NJ / DE tri-state — VA, USACE, GSA Region 3</td></tr>
+          <tr><th>SAM.gov / UEI / CAGE</th><td>See current entity record on SAM.gov</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2 style="margin-top:10px;">Start a conversation</h2>
+        <p class="lede" style="margin-top:16px;">Whether you're scoping a Sources Sought response or evaluating a teaming partner, we respond to program offices directly — no account managers in between.</p>
+      </div>
+      <dl class="contact-list">
+        <dt>Email</dt>
+        <dd><a href="mailto:contact@daedalusfederal.com">contact@daedalusfederal.com</a></dd>
+        <dt>Phone</dt>
+        <dd>(202) 555-0142</dd>
+        <dt>CAGE Code</dt>
+        <dd>Pending</dd>
+        <dt>UEI</dt>
+        <dd>Pending</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Daedalus Federal</span>
+    <span class="mono">MFS / EST. 2026</span>
+  </div>
+</footer>
