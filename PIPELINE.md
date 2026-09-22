@@ -51,7 +51,49 @@ Performance and Payment bonds. Sureties underwrite bonding capacity mostly on fi
 statements and completed past performance — both of which a brand-new solo LLC won't have. This,
 not set-aside eligibility, is the real gate on the bigger items below.
 
-## Pipeline
+## 🟢 Row 0 — verified, live, real (source: contracting officer's own RFI + draft PD, uploaded directly)
+
+**VA Document Control Management System – SharePoint Online Integration**
+Solicitation/PD ID **VA-27-00008195**, RFI number **36C10B26Q0830**, issued by the **VA Technology
+Acquisition Center (TAC), Eatontown, NJ 07724** — inside the tri-state region, and this is a
+document I read directly, not a search snippet, so treat the facts below as solid.
+
+- **Stage:** Request for Information (market research only — not yet a solicitation).
+- **⏰ Response due: 1:00 PM ET, September 30, 2026 — 8 days from today.** Max 6 pages.
+  Submit to Ana.Subashi@va.gov (Contract Specialist), cc Kendra Casebolt (Contracting Officer).
+- **NAICS 541519** (Other Computer Related Services) / **PSC 7A21**. This is an IT services
+  award, not construction — LOS self-perform threshold is **50%**, but critically the RFI's own
+  instructions let prime employees *and* other SDVOSB/VOSB firms count together toward that 50%,
+  which is exactly the teaming structure your PM-model needs.
+- **Set-Aside field is blank** in the current RFI — but the RFI explicitly asks SDVOSB/VOSB
+  respondents to state their planned team split toward the 50% requirement. Under VA's
+  Veterans First Contracting Program (38 U.S.C. §8127) + the SDVOSB/VOSB "Rule of Two," a strong
+  SDVOSB/VOSB response pool at RFI stage is exactly what pushes VA to set the eventual RFP aside
+  for SDVOSB/VOSB. **Responding well to this RFI can help create the set-aside you'd want to bid.**
+- **Scope (from the draft Product Description):** SaaS or M365/SharePoint-Online-native document
+  control system for VA Standard Operating Procedures, forms, and reference materials, sized for
+  ~400,000 VA users. Heavy compliance load: FedRAMP ATO (or FedRAMP-authorized product required),
+  Section 508, VA Technical Reference Model, Zero Trust critical controls, SSN-reduction/IPv6
+  compliance, and an unusually extensive Generative AI governance package (model cards, bias
+  testing, "Unbiased AI Principles" compliance) if any AI is part of the offering. PoP: Dec 1,
+  2026 – Nov 30, 2027, + one 12-month option.
+- **Why this fits the PM/subcontract model better than construction does:** it's cloud software,
+  not a physical build — **no bonding requirement at all**, which was the real gate on every
+  construction row below. The realistic play is teaming as prime with an already
+  FedRAMP-authorized SharePoint-native document-control ISV who does the technical delivery
+  (candidates to vet: **AvePoint** — SharePoint-native, FedRAMP Moderate-authorized at the SaaS
+  level, direct fit for this scope; also worth checking Gimmal, Laserfiche, Concept Searching for
+  FedRAMP status) — your LLC leads as the VOSB prime, handles the VA relationship, compliance
+  paperwork, and program management; the ISV/sub carries the FedRAMP burden and delivery.
+- **Your #1 gap is still past performance** — the RFI explicitly asks for prior VA contract
+  history. Answer it honestly and lead with the teaming partner's past performance plus your
+  program-management value-add, rather than skipping the question.
+
+**Qual. Score: 🟢 Green — highest-confidence opportunity in this pipeline.** Real, live, right
+region, right business model, no bonding gate, and the RFI itself is inviting exactly your
+structure. Immediate action needed given the 8-day clock — see action plan below.
+
+## Pipeline (unverified — search-derived, pre-dates the RFI above)
 
 | # | Opportunity | Agency / Location | Set-Aside (unverified) | Est. Value | Stage | Qual. Score | Status |
 |---|---|---|---|---|---|---|---|
@@ -78,6 +120,20 @@ not set-aside eligibility, is the real gate on the bigger items below.
 
 ## Recommended next actions
 
+### Urgent — VA SharePoint RFI (36C10B26Q0830), due Sept 30
+1. Today/tomorrow: reach out to 2–3 FedRAMP-authorized SharePoint document-control vendors
+   (start with AvePoint) about a teaming arrangement for this specific RFI — you need their
+   commitment before you can honestly answer the RFI's team-split question.
+2. Draft the ≤6-page response: company info, CAGE/SAM/VetBiz registration, technical approach
+   (framed around the ISV partner's product), past performance (partner's + your program-mgmt
+   value), and the required SDVOSB/VOSB 50%-team-split statement.
+3. Confirm your CAGE code and SAM.gov registration are active — this is a hard prerequisite VA
+   will check.
+4. Submit to Ana.Subashi@va.gov, cc Kendra Casebolt, before 1:00 PM ET Sept 30, 2026.
+5. Flag to `principal` for go/no-go now, given the compressed timeline — this is exactly the
+   kind of call that shouldn't be made solo before committing partner outreach time.
+
+### Standing items — construction leads (unverified)
 - Verify rows 1–3, 6, 7 directly in SAM.gov; discard 4–5 (ineligible as scoped).
 - Call USACE Philadelphia District Small Business Office (Tiffany Chisholm, Contract Specialist,
   215-656-6761) re: the SRM MATOC — ask directly whether an SDVOSB/VOSB reserve exists within the
